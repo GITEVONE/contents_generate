@@ -4,10 +4,12 @@ on:
   push:
     branches:
       - main
+      - dev
     paths:
       - 'prompts/**'
       - 'scripts/build-prompts-bundle.mjs'
       - 'package.json'
+      - '.github/workflows/deploy-prompts.yml'
   workflow_dispatch:
 
 permissions:
@@ -23,16 +25,43 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout main branch (production)
         uses: actions/checkout@v4
+        with:
+          ref: main
+          path: repo-main
+
+      - name: Checkout dev branch (test)
+        id: checkout_dev
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          ref: dev
+          path: repo-dev
+
+      - name: Ensure dev branch checkout succeeded when triggered from dev
+        if: github.ref_name == 'dev' && steps.checkout_dev.outcome != 'success'
+        run: |
+          echo "ERROR: Failed to checkout dev branch while running on dev." >&2
+          exit 1
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      - name: Build and validate prompts bundle
-        run: node scripts/build-prompts-bundle.mjs --out prompts-dist/prompts-bundle.json
+      - name: Build production prompts bundle (/prompts-bundle.json)
+        run: node repo-main/scripts/build-prompts-bundle.mjs --channel prod --out "$GITHUB_WORKSPACE/prompts-dist/prompts-bundle.json"
+
+      - name: Build dev prompts bundle (/dev/prompts-bundle.json)
+        if: steps.checkout_dev.outcome == 'success'
+        run: node repo-dev/scripts/build-prompts-bundle.mjs --channel dev --out "$GITHUB_WORKSPACE/prompts-dist/dev/prompts-bundle.json"
+
+      - name: Ensure .nojekyll at Pages root
+        run: touch "$GITHUB_WORKSPACE/prompts-dist/.nojekyll"
+
+      - name: Verify Pages artifact contents
+        run: ls -laR "$GITHUB_WORKSPACE/prompts-dist"
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
@@ -52,4 +81,3 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-

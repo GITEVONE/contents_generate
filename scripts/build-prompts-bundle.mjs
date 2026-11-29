@@ -29,16 +29,24 @@ const REQUIRED_PLACEHOLDERS = {
   '04. 숏폼동영상자동제작/움직이는배경동영상프롬프트.txt': ['{지속시간}']
 }
 
-function parseOutArg(argv) {
-  const idx = argv.indexOf('--out')
-  if (idx !== -1 && argv[idx + 1]) {
-    return path.resolve(ROOT_DIR, argv[idx + 1])
+function parseCliArgs(argv) {
+  let outPath = DEFAULT_OUT_PATH
+  let channel = 'prod'
+
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i]
+    if (arg === '--out' && argv[i + 1]) {
+      outPath = path.resolve(ROOT_DIR, argv[++i])
+    } else if (arg.startsWith('--out=')) {
+      outPath = path.resolve(ROOT_DIR, arg.slice('--out='.length))
+    } else if (arg === '--channel' && argv[i + 1]) {
+      channel = argv[++i].trim() || 'prod'
+    } else if (arg.startsWith('--channel=')) {
+      channel = arg.slice('--channel='.length).trim() || 'prod'
+    }
   }
-  const eqArg = argv.find((a) => a.startsWith('--out='))
-  if (eqArg) {
-    return path.resolve(ROOT_DIR, eqArg.slice('--out='.length))
-  }
-  return DEFAULT_OUT_PATH
+
+  return { outPath, channel }
 }
 
 function collectTxtFiles(dir, baseDir) {
@@ -121,8 +129,11 @@ function main() {
   ].join('.')
   const version = `${dateTag}-${contentHash.slice(0, 8)}`
 
+  const { outPath, channel } = parseCliArgs(process.argv.slice(2))
+
   const bundle = {
     schemaVersion: SCHEMA_VERSION,
+    channel,
     minAppVersion,
     version,
     generatedAt: now.toISOString(),
@@ -131,14 +142,13 @@ function main() {
     files: filesMap
   }
 
-  const outPath = parseOutArg(process.argv.slice(2))
   const outDir = path.dirname(outPath)
   fs.mkdirSync(outDir, { recursive: true })
   fs.writeFileSync(outPath, JSON.stringify(bundle, null, 2), 'utf8')
   fs.writeFileSync(path.join(outDir, '.nojekyll'), '', 'utf8')
 
   console.log(`[build:prompts] Generated ${outPath}`)
-  console.log(`[build:prompts] files=${bundle.fileCount}, version=${bundle.version}, hash=${bundle.contentHash}`)
+  console.log(`[build:prompts] channel=${bundle.channel}, files=${bundle.fileCount}, version=${bundle.version}, hash=${bundle.contentHash}`)
 }
 
 main()
