@@ -1,0 +1,5 @@
+       · Art Style: Editorial Photography, Documentary Photography, Magazine Art Direction, Cinematic Photography 중 선택
+       · Color Palette: 카드뉴스의 분위기, 주제, 기획 등을 고려하여 흑백 모노톤(Monochrome), 세련된 뉴트럴 톤(웜그레이, 쿨그레이, 차콜), 차분한 어스 톤(Earth tone) 중에서 가장 적절한 것을 선택
+       · Texture: 필름 그레인, 자연스러운 사진 입자, 종이 콜라주, 은은한 빛 번짐, 시네마틱한 다큐멘터리 에디토리얼 포토그래피, 자연광(Soft daylight), 실제 현장감을 담은 고화질 텍스처 중 선택
+         ※ 배경 피사체는 주변부에 자연스럽게 배치되고 중앙 및 텍스트 영역은 피사계 심도(Depth of Field)로 부드럽게 아웃포커싱
+       · Image Mood: Authentic, Human-centered, Atmospheric, Documentary, Engaging 중 선택

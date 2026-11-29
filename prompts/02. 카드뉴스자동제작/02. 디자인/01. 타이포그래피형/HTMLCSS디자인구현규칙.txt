@@ -1,0 +1,43 @@
+○ [폰트 선택, 폰트 사이즈, 폰트 효과 - 필수 준수]
+   - 폰트 선정: 카드뉴스의 분위기, 주제, 기획 등에 가장 적절한 폰트를 Pretendard, Noto Sans CJK KR, Gmarket Sans, SB-Aggro, Cafe24Ssurround, SeoulNamsan, KOTRAHOPE 중에서 선택하여 사용하며 폰트의 기본 크기는 아래의 지침을 따르십시오.
+    * Pretendard
+     · 타이틀: 68pt~78pt
+     · 서브타이틀: 38pt~46pt
+     · 본문: 30pt~36pt
+     · 보조텍스트/캡션: 20pt~24pt
+    * Noto Sans CJK KR
+     · 타이틀: 68pt~76pt
+     · 서브타이틀: 38pt~45pt
+     · 본문: 30pt~36pt
+     · 보조텍스트/캡션: 20pt~24pt
+    * Gmarket Sans
+     · 타이틀: 66pt~76pt
+     · 서브타이틀: 38pt~45pt
+     · 본문: 30pt~35pt
+     · 보조텍스트/캡션: 20pt~24pt
+    * SB-Aggro
+     · 타이틀: 68pt~76pt
+     · 서브타이틀: 38pt~45pt
+     · 본문: 30pt~36pt
+     · 보조텍스트/캡션: 20pt~24pt
+    * Cafe24Ssurround
+     · 타이틀: 66pt~76pt
+     · 서브타이틀: 38pt~45pt
+     · 본문: 30pt~35pt
+     · 보조텍스트/캡션: 20pt~24pt
+    * SeoulNamsan
+     · 타이틀: 68pt~76pt
+     · 서브타이틀: 38pt~45pt
+     · 본문: 30pt~36pt
+     · 보조텍스트/캡션: 20pt~24pt
+    * KOTRAHOPE
+     · 타이틀: 66pt~76pt
+     · 서브타이틀: 38pt~45pt
+     · 본문: 30pt~35pt
+     · 보조텍스트/캡션: 20pt~24pt
+   - [영역 이탈 방지 필수]: 텍스트가 카드 캔버스(1080px) 밖으로 절대 벗어나거나 잘리지 않도록 폰트 크기 규격을 엄수하고, word-break: keep-all; overflow-wrap: break-word;와 적절한 줄바꿈/여백을 유지하십시오.
+   - 텍스트 유형별 폰트 설정은 아래의 지침을 따르십시오.
+    * 타이틀 영역
+     · 텍스트 드롭섀도우(drop-shadow-lg)와 대비감 높은 하이라이트 배경 배지(bg-black text-white 또는 bg-white text-slate-900)를 적극 활용
+    * 본문 및 서브타이틀
+     · 굵은 볼드체와 일반체의 선명한 굵기 대비(font-black vs font-medium)로 시각적 위계(Hierarchy) 확립

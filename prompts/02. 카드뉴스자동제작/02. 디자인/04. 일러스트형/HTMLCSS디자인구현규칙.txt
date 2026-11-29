@@ -1,0 +1,25 @@
+○ [폰트 선택, 폰트 사이즈, 폰트 효과 - 필수 준수]
+   - 폰트 선정: Gmarket Sans, SB-Aggro, Cafe24Ssurround 중에서 선택하여 사용하며 폰트의 기본 크기는 아래의 지침을 따르십시오.
+    * Gmarket Sans
+     · 타이틀: 66pt~76pt
+     · 서브타이틀: 38pt~45pt
+     · 본문: 30pt~35pt
+     · 보조텍스트/캡션: 20pt~24pt
+    * SB-Aggro
+     · 타이틀: 68pt~76pt
+     · 서브타이틀: 38pt~45pt
+     · 본문: 30pt~36pt
+     · 보조텍스트/캡션: 20pt~24pt
+    * Cafe24Ssurround
+     · 타이틀: 66pt~76pt
+     · 서브타이틀: 38pt~45pt
+     · 본문: 30pt~35pt
+     · 보조텍스트/캡션: 20pt~24pt
+   - [영역 이탈 방지 필수]: 텍스트가 카드 캔버스(1080px) 밖으로 절대 벗어나거나 잘리지 않도록 폰트 크기 규격을 엄수하고, word-break: keep-all; overflow-wrap: break-word;와 적절한 줄바꿈/여백을 유지하십시오.
+
+○ 컨테이너 & 카드 박스
+   - 부드러운 곡선 형태의 컨테이너(rounded-2xl, rounded-3xl)와 친근한 말풍선/태그 디자인을 적용하십시오.
+   - 산뜻한 반투명 카드(bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-lg)로 부드러운 입체감 연출하십시오.
+
+○ 타이틀 문구
+   - 친절한 어조의 키 카피를 적용하십시오.

@@ -1,0 +1,1 @@
+Scene theme context (keep strictly visual and ambient): {테마요약}.

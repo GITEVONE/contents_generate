@@ -1,0 +1,46 @@
+○ [폰트 선택, 폰트 사이즈, 폰트 효과 - 필수 준수]
+   - 폰트 선정: 카드뉴스의 분위기, 주제, 기획 등에 가장 적절한 폰트를 Pretendard, Noto Sans CJK KR, Gmarket Sans, SB-Aggro, Cafe24Ssurround, SeoulNamsan, KOTRAHOPE 중에서 선택하여 사용하며 폰트의 기본 크기는 아래의 지침을 따르십시오.
+    * Pretendard
+     · 타이틀: 68pt~78pt
+     · 서브타이틀: 38pt~46pt
+     · 본문: 30pt~36pt
+     · 보조텍스트/캡션: 20pt~24pt
+    * Noto Sans CJK KR
+     · 타이틀: 68pt~76pt
+     · 서브타이틀: 38pt~45pt
+     · 본문: 30pt~36pt
+     · 보조텍스트/캡션: 20pt~24pt
+    * Gmarket Sans
+     · 타이틀: 66pt~76pt
+     · 서브타이틀: 38pt~45pt
+     · 본문: 30pt~35pt
+     · 보조텍스트/캡션: 20pt~24pt
+    * SB-Aggro
+     · 타이틀: 68pt~76pt
+     · 서브타이틀: 38pt~45pt
+     · 본문: 30pt~36pt
+     · 보조텍스트/캡션: 20pt~24pt
+    * Cafe24Ssurround
+     · 타이틀: 66pt~76pt
+     · 서브타이틀: 38pt~45pt
+     · 본문: 30pt~35pt
+     · 보조텍스트/캡션: 20pt~24pt
+    * SeoulNamsan
+     · 타이틀: 68pt~76pt
+     · 서브타이틀: 38pt~45pt
+     · 본문: 30pt~36pt
+     · 보조텍스트/캡션: 20pt~24pt
+    * KOTRAHOPE
+     · 타이틀: 66pt~76pt
+     · 서브타이틀: 38pt~45pt
+     · 본문: 30pt~35pt
+     · 보조텍스트/캡션: 20pt~24pt
+   - [영역 이탈 방지 필수]: 텍스트가 카드 캔버스(1080px) 밖으로 절대 벗어나거나 잘리지 않도록 폰트 크기 규격을 엄수하고, word-break: keep-all; overflow-wrap: break-word;와 적절한 줄바꿈/여백을 유지하십시오.
+   
+○ 수치/데이터 강조 박스
+   - 핵심 숫자는 강조 폰트(54pt~68pt, font-black text-blue-400 또는 text-teal-400)로 강조하고, 단위와 보조 설명은 20pt~24pt로 조합하십시오.
+   - 카드형 그리드 박스(grid grid-cols-2, bg-white/10 또는 bg-slate-900/40 backdrop-blur-md border border-white/20 rounded-2xl p-6) 적극 활용하십시오.
+
+○ 시각적 다이어그램 & 프로세스 요소
+   - 체크리스트, 단계별 진행 바(Progress bar), 도표 형태의 비교 레이아웃을 적용하십시오.
+   - 정돈된 테두리선(border-t, border-b)과 깔끔한 라운드 뱃지 활용하십시오.

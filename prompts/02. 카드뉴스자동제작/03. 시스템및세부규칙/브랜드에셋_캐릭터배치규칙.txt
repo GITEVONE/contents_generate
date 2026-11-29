@@ -1,0 +1,1 @@
+   - 표지나 본문의 포인트 일러스트, 엔딩 영역에 <img src="character.png" alt="캐릭터" class="w-24 md:w-32 h-auto object-contain relative z-10" /> 태그를 적절히 배치하세요.

@@ -1,0 +1,1 @@
+   - [BI 로고 이미지 배치 필수 준수]: BI 이미지 <img src="bi_logo.png" alt="BI 로고" class="h-16 md:h-20 object-contain relative z-10" /> 태그는 오직 1장(표지)의 "우측 상단(우 상단)"에만 배치하십시오. 본문이나 마지막 장에는 BI 이미지를 절대 배치하지 마십시오.

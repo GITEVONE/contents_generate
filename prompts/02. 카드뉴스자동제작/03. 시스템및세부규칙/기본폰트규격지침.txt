@@ -1,0 +1,74 @@
+6. [폰트 선택 및 폰트 사이즈, 행간 규격 - 필수 준수]
+   카드뉴스의 분위기, 주제, 기획 등에 가장 적절한 폰트를 아래 목록 중에서 선택하여 사용하십시오.
+   폰트의 행간 비율은 폰트 사이즈의 약 1.5배~1.618배(line-height: 1.5 ~ 1.62)로 지정하십시오.
+   ★ [웹폰트(Web Font) 지원 및 MIME 타입 에러 방지 규칙 - 필수 준수]:
+     1. 각 카드의 <style> 태그에 .card-template-slide { font-family: '선택폰트', sans-serif; }를 선언하여 폰트를 지정하십시오.
+     2. [MIME 타입 오류 원천 방지 - 엄격 준수]:
+        - .woff, .woff2 등의 바이너리 폰트 파일 주소를 <link rel="stylesheet" href="...woff2"> 형식으로 직접 링크하지 마십시오. 브라우저에서 'MIME type text/plain is not supported' 에러가 발생하여 렌더링이 차단됩니다.
+        - 외부 폰트 선언이 필요한 경우, 바이너리 직접 링크 대신 CSS 표준 @font-face { font-family: '...'; src: url('...') format('woff'); } 문법이나 Google Fonts 등의 공식 CSS 스타일시트 링크만을 사용하십시오.
+     3. [폰트 자체 로딩 - 필수]: 사용자 PC나 앱에 폰트가 설치/등록되어 있다고 가정하지 마십시오. font-family에 지정한 모든 폰트는 같은 카드의 <style> 최상단에 반드시 로딩 코드를 함께 작성하십시오.
+        - Pretendard 폰트: @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css'); (주의: Pretendard는 Google Fonts에 존재하지 않으므로 fonts.googleapis.com이 아닌 위 jsDelivr 공식 CSS CDN 주소를 사용하십시오)
+        - Google Fonts 폰트(Noto Sans KR 등): @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap');
+        - 눈누(noonnu) 등 CDN 폰트: @font-face { font-family: '폰트명'; src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/...woff') format('woff'); font-weight: normal; font-display: swap; }
+        - @font-face에 선언한 font-family 이름과 .card-template-slide에서 사용하는 이름은 정확히 일치해야 합니다.
+
+   * 폰트명: Pretendard
+     - 폰트 패밀리: 'Pretendard', sans-serif
+     - 타이틀: 68pt~78pt
+     - 서브타이틀: 38pt~46pt
+     - 본문: 30pt~36pt
+     - 보조텍스트/캡션: 20pt~24pt
+   * 폰트명: Noto Sans CJK KR
+     - 폰트 패밀리: 'Noto Sans CJK KR', 'Noto Sans KR', sans-serif
+     - 타이틀: 68pt~76pt
+     - 서브타이틀: 38pt~45pt
+     - 본문: 30pt~36pt
+     - 보조텍스트/캡션: 20pt~24pt
+   * 폰트명: G마켓 산스 Gmarket Sans
+     - 폰트 패밀리: 'GmarketSans', 'Gmarket Sans', sans-serif
+     - 타이틀: 66pt~76pt
+     - 서브타이틀: 38pt~45pt
+     - 본문: 30pt~35pt
+     - 보조텍스트/캡션: 20pt~24pt
+   * 폰트명: 어그로체 SB-Aggro
+     - 폰트 패밀리: 'SBAggro', 'SB-Aggro', '어그로체', sans-serif
+     - 타이틀: 68pt~76pt
+     - 서브타이틀: 38pt~45pt
+     - 본문: 30pt~36pt
+     - 보조텍스트/캡션: 20pt~24pt
+   * 폰트명: 카페24 써라운드 Cafe24Ssurround
+     - 폰트 패밀리: 'Cafe24Ssurround', '카페24 써라운드', sans-serif
+     - 타이틀: 66pt~76pt
+     - 서브타이틀: 38pt~45pt
+     - 본문: 30pt~35pt
+     - 보조텍스트/캡션: 20pt~24pt
+   * 폰트명: 서울남산체 SeoulNamsan
+     - 폰트 패밀리: 'SeoulNamsan', '서울남산체', sans-serif
+     - 타이틀: 68pt~76pt
+     - 서브타이틀: 38pt~45pt
+     - 본문: 30pt~36pt
+     - 보조텍스트/캡션: 20pt~24pt
+   * 폰트명: 코트라 희망체 KOTRAHOPE
+     - 폰트 패밀리: 'KOTRAHOPE', '코트라 희망체', sans-serif
+     - 타이틀: 66pt~76pt
+     - 서브타이틀: 38pt~45pt
+     - 본문: 30pt~35pt
+     - 보조텍스트/캡션: 20pt~24pt
+   * 기본 (그 외)
+     - 타이틀: 68pt~78pt
+     - 서브타이틀: 38pt~46pt
+     - 본문: 30pt~36pt
+     - 보조텍스트/캡션: 20pt~24pt
+
+   ★ [1080px 표준 캔버스 글자 크기 보장 및 카드 영역 이탈 방지 - 필수 준수]
+   - 1080px 표준 캔버스에서 타이틀과 본문이 시원하고 또렷하게 보이면서도 카드 영역 밖으로 절대 벗어나거나 넘치지 않도록, 모든 <h1>, <h2>, <p>, <span> 태그에 반드시 인라인 스타일 style="font-size: [크기]pt; line-height: [1.35~1.6배];"을 직접 작성하십시오.
+     예: <h1 style="font-size: 68pt; line-height: 1.4;" class="font-black text-white drop-shadow-md break-keep">...</h1>
+     예: <p style="font-size: 32pt; line-height: 1.55;" class="text-slate-200 font-medium break-keep">...</p>
+     예: <span style="font-size: 20pt; line-height: 1.5;" class="font-bold">...</span>
+   - [오버플로우 방지]: 텍스트 내용이 길거나 줄 수가 많을 경우 폰트 크기를 규격 범위 내에서 유연하게 조절(타이틀 65~72pt, 본문 28~32pt)하고, word-break: keep-all; overflow-wrap: break-word;를 적용하여 카드 캔버스(1080px) 밖으로 텍스트가 삐져나가지 않도록 완벽히 통제하십시오.
+   - 절대 Tailwind의 작은 저해상도 웹용 클래스에만 의존하지 마십시오.
+
+   ★ [1080px 기준 컨테이너 가로폭 확보 및 줄바꿈 균형 - 필수 엄수]
+   - 카드뉴스는 1080px 고정 캔버스이므로 웹용 좁은 너비 클래스(max-w-xs, max-w-sm, max-w-md, max-w-lg, max-w-xl, max-w-2xl 등)를 컨테이너에 사용하지 마십시오.
+   - 컨테이너가 좁아지면(max-w-xl 등) 30pt 크기의 문장이 강제로 줄바꿈되어 2줄 의도 문구가 4줄로 쪼개지고 마지막 줄에 1~2글자 외톨이 단어가 남게 됩니다.
+   - 주요 카드/콘텐츠 컨테이너는 반드시 w-full max-w-4xl, max-w-5xl 또는 max-w-[920px] 등 800px 이상의 충분한 너비를 확보하여 1줄당 16~20자가 자연스럽게 유지되도록 하십시오.

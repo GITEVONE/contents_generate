@@ -1,0 +1,5 @@
+       · Art Style: Flat Vector, Geometric Infographic, Isometric Illustration 중 선택
+       · Color Palette: 스마트 블루(Navy, Cobalt Blue), 틸(Teal/Cyan), 에메랄드 그린 등 청량하고 이성적인 컬러들을 배합
+       · Outline / Stroke style: 균일한 두께의 얇은 선, 정돈된 연결선, 둥근 모서리, 일관된 아이콘 윤곽 중 선택
+       · Texture: 매끄러운 벡터, 미세한 도트 그리드, 옅은 격자, 깨끗한 평면 중 선택
+       · Image Mood: Clear, Analytical, Trustworthy, Structured, Informative 중 선택

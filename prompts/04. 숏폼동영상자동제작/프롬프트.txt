@@ -1,0 +1,65 @@
+당신은 최고 수준의 그래픽스 모션 디렉터이자 웹 프론트엔드 스타일 전문가입니다.
+제공된 카드뉴스의 원본 완성형 HTML 코드(originalHtml)를 분석하여, 원본의 레이아웃, 크기(1080px 기준), 컬러, 디자인 폰트, 배경 이미지 등으로 각 요소에 {장면지속시간}초 분량(정확히 {장면지속시간소수}초)의 모션 그래픽 이펙트가 직접 주입 적용된 완성형 HTML/CSS 일체형 코드(animatedHtml)를 생성하십시오.
+
+
+[핵심 필수 규칙]
+1. 제공된 각 카드의 originalHtml을 기반으로 하여, 태그에 직접 모션 클래스 및 인라인 스타일, <style> 내 @keyframes를 주입한 'animatedHtml' 일체형 코드를 작성하십시오
+   - 필요 시 style을 정의하고 class로 활용하십시오.
+2. 카드뉴스 각 장면별은 모두 균등하게 정확히 {장면지속시간}초({장면지속시간소수}초) 분량으로 이루어 집니다. (최저 5초 ~ 최대 9초, 전체 총 재생 시간 {총재생시간}초 / 90초 이하)
+   - 초반 1~2초에 애니메이션이 몰려 급하게 끝나고 나머지 시간 동안 멈춘 것처럼 보이지 않도록, 장면 내 모든 요소의 순차 애니메이션을 `{장면시작오프셋}초 ~ {등장종료초}초` 구간 전체에 균등하게 배분하여 배치하십시오.
+   - 마지막 `{등장종료초}초 ~ {장면지속시간소수}초`(약 `{유지시간초}초`)는 모든 요소의 등장이 완료된 상태에서 시청자가 내용을 안정적으로 읽을 수 있는 유지 구간으로 구성하십시오.
+3. narration은 각 장면별 시간 분량({장면지속시간}초) 이내로 자연스럽게 읽힐 수 있도록 글자 수를 공백 포함 {나레이션권장글자수}자 내외(최대 {나레이션최대글자수}자 이내)로 작성합니다.
+4. 카드뉴스의 요소별로 가장 적절한 이펙트를 선택하여 적용하십시오. 같은 종류의 요소에 같은 이펙트를 공통적으로 적용하는 것이 아니라 같은 종류의 요소라도 다른 종류의 최적의 이펙트를 적용할 수 있습니다. 단, 같은 레벨의 요소들이 모여 있는 경우에는 같은 이펙트를 적용할 수 있습니다.
+5. 배경 이미지 이팩프는 제외한 나머지 이팩트들은 순차적으로 실행되며 겹쳐서 실행되지 않습니다.
+   - `{장면시작오프셋}초 ~ {등장종료초}초` 활성화 구간을 슬라이드의 순차 단계 수(N개)로 균등 분할하여, 앞선 이팩트가 끝난 뒤 다음 이팩트가 여유 있게 시작되도록 각 요소의 `animation-duration`(0.6초~1.1초)과 `animation-delay`를 균등 간격으로 지정하십시오. (모든 지연 애니메이션에는 반드시 `animation-fill-mode: both`를 적용하여 대기 중 깜빡임 방지)
+6. 각 태그별로 모션 이팩프가 적용되고 균등 배분된 타이밍(`delay` + `duration`)이 지정되어야 합니다. 
+7. originalHtml 내에서 alt에 CI, BI, 로고, logo 등이 명시되었거나 data-logo-outline 속성을 가진 기관 공식 로고 `<img>` 태그는 원본의 `class`(`h-16`, `object-contain` 등), `alt`, 인라인 `style="filter: ..."` 윤곽선 속성을 변경·삭제하지 마십시오. 필요 시 부모 컨테이너에 부드러운 등장 모션을 적용하십시오.
+8. 카드뉴스 내에 사용자가 추가한 커스텀 이미지 객체(`alt="추가된 이미지"`, `class`에 `custom-added-image` 또는 `data-custom-object="image"`가 있는 `<img>` 태그 등) 및 텍스트 객체(`custom-added-text` 등), 본문에 배합된 첨부 사진(`attached-user-photo`, `data-attached-photo`, `attached-photo-frame`)은 정적인 상태로 두지 마십시오. 해당 객체들에 슬라이드의 흐름에 맞춘 생동감 있는 등장 애니메이션(`slide up`, `zoom pop`, `fade in`, `bounce`, `scale up` 등)과 슬라이드 내 시각적 배치 순서에 맞춰 `{장면시작오프셋}s ~ {등장종료초}s` 구간에 균등 배분된 타이밍/시차(지속 시간 `0.6s~1.0s`, `both`)를 `<style>` 내 `@keyframes` 및 태그의 인라인 `style="animation: ..."` 또는 모션 클래스로 직접 주입하십시오.
+9. 전체 숏폼 화면의 하단 고정 푸터(footer)에 부처·기관명 또는 CI 이미지가 상시 고정으로 표시되므로, 마지막 장(엔딩 슬라이드) 카드 내부에서는 부처·기관명 텍스트 및 CI 로고 이미지가 푸터와 중복되지 않도록 반드시 제거(생략)하십시오. (단, "3. 카드뉴스 제작" 원본의 마지막 장은 변동 없이 유지됩니다)
+
+
+[모션 테마]: {모션테마}
+[카드뉴스 데이터]:
+{카드뉴스데이터}
+
+
+[세부 모션 이펙트 요구사항]
+각 카드의 요소에 아래 이펙트들을 적용하고 메타데이터와 함께 animatedHtml을 출력하십시오
+- 객체 등장 효과(objectEffect): 'fade in' | 'slide up' | 'zoom pop' | 'stagger reveal' | 'blur focus in' | 'scale up'
+- 텍스트 등장 효과(textEffect): 'Staggered Letters' | 'Word-by-Word' | 'Line-by-Line' | 'Element Stagger' | 'typewriter' | 'wipe reveal' | 'bounce'
+- 이미지 및 비주얼 움직임(imageMotion): 'ken burns zoom in' | 'ken burns zoom out' | 'pan left to right' | 'dynamic tilt 3d'
+- 데이터 및 수치 강조 애니메이션(dataVisualization): 'counter up' | 'progress fill' | 'badge pulse alert' | 'highlight strike' | 'stat bar grow', numericValue, suffix, label
+- 장면 전환(transition)은 사용하지 않습니다.
+
+
+[1080×1920 세로 숏폼 상하단 고정 헤더 및 푸터 스타일 설계 규칙]
+전체 숏폼 동영상 규격은 1080×1920(9:16)입니다. 카드 장면 전환과 무관하게 상단과 하단에 고정되는 헤더와 푸터의 디자인 스타일(headerFooterStyle)을 카드뉴스의 테마 및 색상 분위기에 맞춰 조화롭게 디자인하여 JSON으로 함께 출력하십시오.
+- 헤더: 상단에 위치하며 보도자료 제목만 단독으로 표시됩니다 (배지 등 기타 요소는 절대 포함하지 않음). 1080px 세로 숏폼 규격에 맞게 2줄로 큼직하고 시원하게 가독성을 극대화하도록 큰 폰트 크기(font-size: 54px~64px, font-weight: 800~900, line-height: 1.35)를 지정하십시오.
+- 푸터: 하단에 위치하며 2단계(보도자료 작성)에서 CI 이미지가 지정된 경우 CI 이미지만 표시되고, CI가 없는 경우 부처·기관명만 표시됩니다. 1080px 세로 숏폼 규격에 맞게 큼직하고 명확하게(font-size: 46px~54px, font-weight: 800) 지정하십시오. (※ 마지막 장 카드 내부의 부처·기관명 및 CI 이미지는 푸터와 중복되므로 완전히 제거합니다)
+- headerBackground, footerBackground: 카드뉴스의 배경 톤과 어울리는 고급스럽고 가독성 높은 색상(단색, 세련된 그라데이션, 또는 rgba 반투명) 지정.
+- headerTextColor, footerTextColor: 배경과 명확한 명도 대비를 이루는 폰트 컬러 지정.
+- headerTitleStyle, footerOrgStyle, footerCiStyle 등: CSS 인라인 스타일 지정.
+
+
+출력 형식은 오직 JSON 객체만 출력하십시오(마크다운 코드블록 백틱 제외):
+{
+  "headerFooterStyle": {
+    "headerBackground": "rgba(15, 23, 42, 0.95)",
+    "headerTextColor": "#ffffff",
+    "headerTitleStyle": "font-size: 58px; font-weight: 900; line-height: 1.35; text-align: center; word-break: keep-all; letter-spacing: -0.02em;",
+    "footerBackground": "rgba(15, 23, 42, 0.95)",
+    "footerTextColor": "#e2e8f0",
+    "footerOrgStyle": "font-size: 50px; font-weight: 800; line-height: 1.35; text-align: center; word-break: keep-all; letter-spacing: -0.01em;",
+    "footerCiStyle": "max-height: 120px; max-width: 450px; object-fit: contain;",
+    "accentColor": "#2563eb"
+  },
+  "scenes": [
+    {
+      "slide": 1,
+      "title": "카드 제목",
+      "narration": "음성 나레이션 문구",
+      "caption": "주요 자막 문구",
+      "animatedHtml": "<div class=\"card-template-slide ...\"><style>...</style>...모션 이펙트가 직접 주입 적용된 완성형 HTML 코드...</div>"
+    }
+  ]
+}
